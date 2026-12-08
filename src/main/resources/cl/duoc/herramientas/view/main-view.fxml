@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Pantalla única: buscador arriba, tabla a la izquierda y formulario a la derecha -->
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.herramientas.controller.MainController"
+            styleClass="raiz" prefWidth="1180" prefHeight="680">
+
+    <!-- ===================== BUSCADOR ===================== -->
+    <top>
+        <VBox styleClass="encabezado" spacing="12">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Inventario de herramientas" styleClass="titulo"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Garantías para clientes de arriendo" styleClass="subtitulo-encabezado"/>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <TextField fx:id="txtBuscar" promptText="Buscar por código, nombre o categoría..."
+                           HBox.hgrow="ALWAYS" styleClass="buscador"/>
+                <Label text="Tipo:" styleClass="etiqueta-filtro"/>
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="150"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- ===================== TABLA + FORMULARIO ===================== -->
+    <center>
+        <HBox spacing="16" styleClass="contenido">
+            <TableView fx:id="tblHerramientas" HBox.hgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="80"/>
+                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="180"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="90"/>
+                    <TableColumn fx:id="colCategoria" text="Categoría" prefWidth="110"/>
+                    <TableColumn fx:id="colFecha" text="Ingreso" prefWidth="95"/>
+                    <TableColumn fx:id="colResultado" text="Resultado" prefWidth="100"/>
+                </columns>
+            </TableView>
+
+            <ScrollPane fitToWidth="true" minWidth="360" prefWidth="370" styleClass="scroll-formulario">
+                <VBox spacing="12" styleClass="formulario">
+                    <Label fx:id="lblTituloFormulario" text="Nueva herramienta" styleClass="subtitulo"/>
+                    <Separator/>
+
+                    <GridPane hgap="10" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="110"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="Tipo *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cmbTipo" promptText="Selecciona..." maxWidth="Infinity"
+                                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Código *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCodigo" promptText="Ej: A-01"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Nombre *" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtNombre" promptText="Ej: Taladro percutor"
+                                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Categoría *" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cmbCategoria" promptText="Selecciona..." maxWidth="Infinity"
+                                  GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <Label text="Fecha ingreso *" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <DatePicker fx:id="dpFechaIngreso" maxWidth="Infinity"
+                                    GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <!-- Campos que aparecen según el tipo elegido -->
+                    <VBox fx:id="boxManual" spacing="6" styleClass="caja-tipo">
+                        <Label text="Garantía fija ($) *"/>
+                        <TextField fx:id="txtGarantiaFija" promptText="Ej: 5000"/>
+                        <Label text="Se informa al cliente el monto ingresado." styleClass="ayuda" wrapText="true"/>
+                    </VBox>
+                    <VBox fx:id="boxElectrica" spacing="6" styleClass="caja-tipo">
+                        <Label text="Valor de reposición ($) *"/>
+                        <TextField fx:id="txtValorReposicion" promptText="Ej: 100000"/>
+                        <Label text="La garantía corresponde al 20 % de este valor." styleClass="ayuda" wrapText="true"/>
+                    </VBox>
+
+                    <Label fx:id="lblVistaPrevia" styleClass="vista-previa" wrapText="true"/>
+
+                    <HBox spacing="8">
+                        <Button fx:id="btnGuardar" text="Guardar" defaultButton="true"
+                                onAction="#onGuardar" styleClass="boton-primario"/>
+                        <Button fx:id="btnCancelar" text="Cancelar" onAction="#onCancelar"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar"
+                                styleClass="boton-peligro"/>
+                    </HBox>
+
+                    <!-- Confirmación de eliminación dentro de la misma vista -->
+                    <HBox fx:id="boxConfirmacion" spacing="8" alignment="CENTER_LEFT" styleClass="confirmacion">
+                        <Label fx:id="lblConfirmacion" wrapText="true" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                        <Button text="Sí, eliminar" onAction="#onConfirmarEliminar" styleClass="boton-peligro"/>
+                        <Button text="No" onAction="#onCancelarEliminar"/>
+                    </HBox>
+
+                    <Label fx:id="lblMensaje" wrapText="true" maxWidth="Infinity" styleClass="mensaje"/>
+                </VBox>
+            </ScrollPane>
+        </HBox>
+    </center>
+
+    <!-- ===================== RESUMEN ===================== -->
+    <bottom>
+        <HBox styleClass="pie" alignment="CENTER_LEFT">
+            <Label fx:id="lblResumen"/>
+        </HBox>
+    </bottom>
+</BorderPane>

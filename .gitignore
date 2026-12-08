@@ -1,0 +1,21 @@
+# Compilación
+target/
+out/
+bin/
+*.class
+
+# Base de datos local (se crea sola al ejecutar)
+*.db
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+nbproject/private/
+.settings/
+.project
+.classpath
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

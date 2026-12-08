@@ -1,0 +1,113 @@
+/* Estilos de la vista principal */
+
+.raiz {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f5f7;
+}
+
+.encabezado {
+    -fx-background-color: #1f3a5f;
+    -fx-padding: 16 20 16 20;
+}
+
+.titulo {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo-encabezado,
+.etiqueta-filtro {
+    -fx-text-fill: #c9d6e8;
+}
+
+.buscador {
+    -fx-pref-height: 32px;
+}
+
+.contenido {
+    -fx-padding: 16 20 12 20;
+}
+
+.scroll-formulario {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.formulario {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #dde1e6;
+    -fx-border-radius: 6;
+    -fx-padding: 16;
+}
+
+.subtitulo {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f3a5f;
+}
+
+.caja-tipo {
+    -fx-background-color: #f0f4f9;
+    -fx-background-radius: 4;
+    -fx-padding: 10;
+}
+
+.ayuda {
+    -fx-text-fill: #5f6b7a;
+    -fx-font-size: 11px;
+}
+
+.vista-previa {
+    -fx-text-fill: #1f3a5f;
+    -fx-font-weight: bold;
+}
+
+.boton-primario {
+    -fx-background-color: #1f6feb;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.boton-peligro {
+    -fx-background-color: #c0392b;
+    -fx-text-fill: white;
+}
+
+.confirmacion {
+    -fx-background-color: #fdecea;
+    -fx-border-color: #e0a8a1;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-padding: 8;
+}
+
+.mensaje-error {
+    -fx-text-fill: #b3261e;
+}
+
+.mensaje-exito {
+    -fx-text-fill: #1e7b34;
+}
+
+/* Campo marcado por la validación */
+.campo-error {
+    -fx-border-color: #d93025;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 3;
+}
+
+.columna-monto {
+    -fx-alignment: CENTER-RIGHT;
+}
+
+.table-view {
+    -fx-background-radius: 6;
+}
+
+.pie {
+    -fx-background-color: #e7eaee;
+    -fx-padding: 8 20 8 20;
+}
