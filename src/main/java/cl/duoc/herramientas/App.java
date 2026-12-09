@@ -25,7 +25,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         try {
-            ConexionBD.inicializarEsquema();
+            ConexionBD.verificarConexion();
         } catch (DataAccessException e) {
             Alert alerta = new Alert(Alert.AlertType.ERROR,
                     "No fue posible conectar con la base de datos.\n\n" + e.getMessage());

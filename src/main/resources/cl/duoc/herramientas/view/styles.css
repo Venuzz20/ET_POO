@@ -3,23 +3,25 @@
 .raiz {
     -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     -fx-font-size: 13px;
-    -fx-background-color: #f4f5f7;
+    -fx-background-color: #f4f4f2;
 }
 
 .encabezado {
-    -fx-background-color: #1f3a5f;
+    -fx-background-color: #2d2d2d;
+    -fx-border-color: transparent transparent #f2b705 transparent;
+    -fx-border-width: 0 0 4 0;
     -fx-padding: 16 20 16 20;
 }
 
 .titulo {
-    -fx-text-fill: white;
+    -fx-text-fill: #f2b705;
     -fx-font-size: 20px;
     -fx-font-weight: bold;
 }
 
 .subtitulo-encabezado,
 .etiqueta-filtro {
-    -fx-text-fill: #c9d6e8;
+    -fx-text-fill: #e6e6e6;
 }
 
 .buscador {
@@ -32,13 +34,13 @@
 
 .scroll-formulario {
     -fx-background-color: transparent;
-    -fx-background: transparent;
+    -fx-background: #f4f4f2;
 }
 
 .formulario {
     -fx-background-color: white;
     -fx-background-radius: 6;
-    -fx-border-color: #dde1e6;
+    -fx-border-color: #dcdcd6;
     -fx-border-radius: 6;
     -fx-padding: 16;
 }
@@ -46,28 +48,28 @@
 .subtitulo {
     -fx-font-size: 15px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1f3a5f;
+    -fx-text-fill: #2d2d2d;
 }
 
 .caja-tipo {
-    -fx-background-color: #f0f4f9;
+    -fx-background-color: #fdf6dc;
     -fx-background-radius: 4;
     -fx-padding: 10;
 }
 
 .ayuda {
-    -fx-text-fill: #5f6b7a;
+    -fx-text-fill: #6b6b63;
     -fx-font-size: 11px;
 }
 
 .vista-previa {
-    -fx-text-fill: #1f3a5f;
+    -fx-text-fill: #2d2d2d;
     -fx-font-weight: bold;
 }
 
 .boton-primario {
-    -fx-background-color: #1f6feb;
-    -fx-text-fill: white;
+    -fx-background-color: #f2b705;
+    -fx-text-fill: #1a1a1a;
     -fx-font-weight: bold;
 }
 
@@ -107,7 +109,20 @@
     -fx-background-radius: 6;
 }
 
+/* Fila seleccionada de la tabla en amarillo */
+.table-row-cell:selected {
+    -fx-background-color: #f2b705;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: #1a1a1a;
+}
+
 .pie {
-    -fx-background-color: #e7eaee;
+    -fx-background-color: #2d2d2d;
     -fx-padding: 8 20 8 20;
+}
+
+.pie .label {
+    -fx-text-fill: #e6e6e6;
 }

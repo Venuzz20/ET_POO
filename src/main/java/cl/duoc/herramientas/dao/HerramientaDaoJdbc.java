@@ -9,10 +9,10 @@ import cl.duoc.herramientas.model.TipoHerramienta;
 
 import java.math.BigDecimal;
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.sql.Types;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -20,9 +20,8 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Implementación concreta del DAO con JDBC.
+ * Implementación concreta del DAO con JDBC (Oracle).
  * Todas las sentencias son parametrizadas (?) y las escrituras verifican las filas afectadas.
- * Usa una sola tabla: campos comunes + columna "tipo" + campos específicos opcionales.
  */
 public class HerramientaDaoJdbc implements HerramientaDao {
 
@@ -46,7 +45,7 @@ public class HerramientaDaoJdbc implements HerramientaDao {
     @Override
     public List<Herramienta> listarTodas() {
         List<Herramienta> lista = new ArrayList<>();
-        try (Connection conexion = ConexionBD.obtenerConexion();
+        try (Connection conexion = ConexionBD.getConnection();
              PreparedStatement ps = conexion.prepareStatement(SQL_LISTAR);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
@@ -60,7 +59,7 @@ public class HerramientaDaoJdbc implements HerramientaDao {
 
     @Override
     public Optional<Herramienta> buscarPorCodigo(String codigo) {
-        try (Connection conexion = ConexionBD.obtenerConexion();
+        try (Connection conexion = ConexionBD.getConnection();
              PreparedStatement ps = conexion.prepareStatement(SQL_BUSCAR_CODIGO)) {
             ps.setString(1, codigo);
             try (ResultSet rs = ps.executeQuery()) {
@@ -73,8 +72,8 @@ public class HerramientaDaoJdbc implements HerramientaDao {
 
     @Override
     public Herramienta insertar(Herramienta herramienta) {
-        try (Connection conexion = ConexionBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(SQL_INSERTAR, Statement.RETURN_GENERATED_KEYS)) {
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_INSERTAR, new String[]{"ID"})) {
             asignarParametros(ps, herramienta);
             int filas = ps.executeUpdate();
             if (filas != 1) {
@@ -93,7 +92,7 @@ public class HerramientaDaoJdbc implements HerramientaDao {
 
     @Override
     public boolean actualizar(Herramienta herramienta) {
-        try (Connection conexion = ConexionBD.obtenerConexion();
+        try (Connection conexion = ConexionBD.getConnection();
              PreparedStatement ps = conexion.prepareStatement(SQL_ACTUALIZAR)) {
             asignarParametros(ps, herramienta);
             ps.setLong(8, herramienta.getId());
@@ -105,7 +104,7 @@ public class HerramientaDaoJdbc implements HerramientaDao {
 
     @Override
     public boolean eliminar(long id) {
-        try (Connection conexion = ConexionBD.obtenerConexion();
+        try (Connection conexion = ConexionBD.getConnection();
              PreparedStatement ps = conexion.prepareStatement(SQL_ELIMINAR)) {
             ps.setLong(1, id);
             return ps.executeUpdate() == 1;
@@ -119,7 +118,7 @@ public class HerramientaDaoJdbc implements HerramientaDao {
         ps.setString(1, h.getCodigo());
         ps.setString(2, h.getNombre());
         ps.setString(3, h.getTipo().name());
-        ps.setString(4, h.getFechaIngreso().toString());
+        ps.setDate(4, Date.valueOf(h.getFechaIngreso()));
         ps.setLong(5, h.getCategoria().getId());
 
         BigDecimal garantia = null;
@@ -146,18 +145,13 @@ public class HerramientaDaoJdbc implements HerramientaDao {
         long id = rs.getLong("id");
         String codigo = rs.getString("codigo");
         String nombre = rs.getString("nombre");
-        LocalDate fecha = LocalDate.parse(rs.getString("fecha_ingreso"));
+        LocalDate fecha = rs.getDate("fecha_ingreso").toLocalDate();
         Categoria categoria = new Categoria(rs.getLong("categoria_id"), rs.getString("categoria_nombre"));
         TipoHerramienta tipo = TipoHerramienta.valueOf(rs.getString("tipo"));
 
         return switch (tipo) {
-            case MANUAL -> new Manual(id, codigo, nombre, fecha, categoria, leerMonto(rs, "garantia_fija"));
-            case ELECTRICA -> new Electrica(id, codigo, nombre, fecha, categoria, leerMonto(rs, "valor_reposicion"));
+            case MANUAL -> new Manual(id, codigo, nombre, fecha, categoria, rs.getBigDecimal("garantia_fija"));
+            case ELECTRICA -> new Electrica(id, codigo, nombre, fecha, categoria, rs.getBigDecimal("valor_reposicion"));
         };
-    }
-
-    private BigDecimal leerMonto(ResultSet rs, String columna) throws SQLException {
-        String valor = rs.getString(columna);
-        return valor == null ? null : new BigDecimal(valor);
     }
 }
