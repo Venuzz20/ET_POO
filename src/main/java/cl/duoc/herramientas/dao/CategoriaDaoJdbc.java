@@ -20,7 +20,7 @@ public class CategoriaDaoJdbc implements CategoriaDao {
     @Override
     public List<Categoria> listarTodas() {
         List<Categoria> categorias = new ArrayList<>();
-        try (Connection conexion = ConexionBD.obtenerConexion();
+        try (Connection conexion = ConexionBD.getConnection();
              PreparedStatement ps = conexion.prepareStatement(SQL_LISTAR);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
