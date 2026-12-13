@@ -60,8 +60,8 @@ public final class ConexionBD {
     }
 
     /**
-     * Comprueba al iniciar que hay conexión y que las tablas existen
-     * (se crean ejecutando sql/esquema_oracle.sql en SQL Developer).
+     * Comprueba que al iniciar la conexión se realize  y que las tablas existen
+     * (se crean ejecutando sql/esquema_oracle.sql en SQL Developer)
      */
     public static void verificarConexion() {
         Connection conexion = null;
